@@ -7,38 +7,36 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 @Getter
+@Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
 public class ChallengeResponseDto {
 
     private Long id;
     private String challengeTitle;
-    private String challengePlace;
+    private String challegePlace;
     private String description;
-    private int year;
-    private int month;
+    private Integer year;
+    private Integer month;
     private Integer point;
+    private String challengeImage;
+    private String imageDescription;
     private Boolean isSuccess;
-    private Long seniorCenterId;
     private String seniorCenterName;
 
-    /**
-     * Entitiy를 DTO로 변환하는 정적 메서드
-     */
     public static ChallengeResponseDto from(Challenge challenge) {
         return ChallengeResponseDto.builder()
                 .id(challenge.getId())
                 .challengeTitle(challenge.getChallengeTitle())
-                .challengePlace(challenge.getChallengePlace())
+                .challegePlace(challenge.getChallengePlace())
                 .description(challenge.getDescription())
                 .year(challenge.getYear())
                 .month(challenge.getMonth())
                 .point(challenge.getPoint())
+                .challengeImage(challenge.getChallengeImage())
+                .imageDescription(challenge.getImageDescription())
                 .isSuccess(challenge.getIsSuccess())
-                .seniorCenterId(challenge.getSeniorCenter() != null ? challenge.getSeniorCenter().getId() : null)
-                .seniorCenterName(challenge.getSeniorCenter() != null ? challenge.getSeniorCenter().getCenterName() : null)
+                .seniorCenterName(challenge.getSeniorCenter().getCenterName())
                 .build();
     }
-
 }
